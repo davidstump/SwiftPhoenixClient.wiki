@@ -17,7 +17,7 @@ You'll need to have the following installed
 2. Bootstrap with Carthage
     ```
     $ cd src/github/SwiftPhoenixClient
-    $ carthage bootstrap
+    $ carthage bootstrap --platform iOS
     ```
 3. Open `SwiftPhoenixClient.xcodeproj` and Run tests in Xcode with `Cmd+U`
 
