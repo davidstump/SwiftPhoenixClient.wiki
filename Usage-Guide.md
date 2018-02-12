@@ -26,6 +26,19 @@ socket.join(topic: "rooms:lobby", payload: ["status":"joining"]) { (channel) in
 
 You can join as many channels as you need to by calling `socket.join()` again
 
+### Opening and Closing the Socket
+Once a socket is initialized, you must call `.open()` before messages are received. You can open the socket before or after declaring which channels you would like to join. Messages are stored in a buffer while the socket is disconnected and then sent in order once the socket has established connection
+```Swift
+let socket = Socket(url: "ws://localhost:400/socket/websocket")
+socket.open()
+```
+
+When you're done, be sure to close the socket. `.close(reset:)` takes an optional parameter `reset` which, if true, will clean up channels. If you do not reset on close, opening the socket will rejoin all previous channels
+
+```Swift
+socket.close()
+```
+
 ### Sending Messages
 
 You can send message through the socket with any topic. Then you can receive events as the message sends
