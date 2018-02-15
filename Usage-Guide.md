@@ -6,17 +6,17 @@ Quick usage guidelines for the client
 First, you need to create the socket that will join channels, receive events, and send messages
 
 ```Swift
-let socket = Socket(url: "ws://localhost:400/socket/websocket", params:["token": "Bearer 123", "user": "Full Name"])
+let socket = Socket(url: "ws://localhost:4000/socket/websocket", params:["token": "Bearer 123", "user": "Full Name"])
 ```
 
-This will create a Socket that is pointed to `"ws://localhost:400/socket/websocket"` with query parameters `token` and `user` appended to the URL. `params` is optional and can be left out if desired. 
+This will create a Socket that is pointed to `"ws://localhost:4000/socket/websocket"` with query parameters `token` and `user` appended to the URL. `params` is optional and can be left out if desired.
 
 ### Channels and Events
 
 Once your socket is created, you can `join` channel topics.
 
 ```Swift
-let socket = Socket(url: "ws://localhost:400/socket/websocket")
+let socket = Socket(url: "ws://localhost:4000/socket/websocket")
 socket.join(topic: "rooms:lobby", payload: ["status":"joining"]) { (channel) in
     channel.on(event: "new:msg", handler: { (payload) in
         guard let username = payload["user"], let body = payload["body"] else { return }
@@ -29,7 +29,7 @@ You can join as many channels as you need to by calling `socket.join()` again
 ### Opening and Closing the Socket
 Once a socket is initialized, you must call `.open()` before messages are received. You can open the socket before or after declaring which channels you would like to join. Messages are stored in a buffer while the socket is disconnected and then sent in order once the socket has established connection
 ```Swift
-let socket = Socket(url: "ws://localhost:400/socket/websocket")
+let socket = Socket(url: "ws://localhost:4000/socket/websocket")
 socket.open()
 ```
 
@@ -60,4 +60,3 @@ You can also send a message within a channel
 ```Swift
 channel.send(event: "new:msg", payload: ["user": "Full Name", "body": "test message"])
 ```
-
