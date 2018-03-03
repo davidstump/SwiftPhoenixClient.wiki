@@ -34,9 +34,9 @@ Once your socket is created, you can `join` channel topics which listen for spec
 ```Swift
 let socket = Socket(url: "ws://localhost:4000/socket/websocket")
 let channel = socket.channel("room:123", params: ["token": "Room Token"])
-channel.on("new_msg") { payload in print("Got message", payload") }
+channel.on("new_msg") { payload in print("Got message", payload) }
 
-channel.push("new_msg, payload: ["body": "This is a message"])
+channel.push("new_msg", payload: ["body": "This is a message"])
     .receive("ok") { payload in print("Sent message", payload) }
     .receive("error") { payload in print("Send failed", payload) }
     .receive("timeout") { payload in print("Networking issue...", payload) }
