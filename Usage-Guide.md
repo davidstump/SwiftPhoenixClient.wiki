@@ -6,7 +6,7 @@ SwiftPhoenixClient is built to mirror the [Javascript Client](https://hexdocs.pm
 First, you need to create the socket that will join channels, receive events, and send messages
 
 ```Swift
-let socket = Socket(url: "ws://localhost:4000/socket/websocket", params:["token": "Bearer 123", "user": "Full Name"])
+let socket = Socket(url: "ws://localhost:4000/socket/websocket", params: ["token": "Bearer 123", "user": "Full Name"])
 socket.connect()
 ```
 
@@ -15,9 +15,9 @@ This will create a Socket that is pointed to `"ws://localhost:4000/socket/websoc
 
 You can hook into the Socket as well.
 ```Swift
-socket.onOpen { print("Socket Opened") }
-socket.onClose { print("Socket Closed") }
-socket.onError { error in print("Socket Error: ", error.localizedDescription) }
+socket.onOpen = { print("Socket Opened") }
+socket.onClose = { print("Socket Closed") }
+socket.onError = { error in print("Socket Error: ", error.localizedDescription) }
 ```
 
 When you're done, be sure to disconnect
@@ -51,15 +51,15 @@ channel.join()
 There are also three hooks you can add to a Channel, `onClose`, `onError`, and `onMessage`.
 ```Swift
 /// Called when errors occur on the channel
-channel.onError { (payload) in print("Error: ", payload) }
+channel.onError = { (payload) in print("Error: ", payload) }
 
 /// Called when the channel is closed
-channel.onClose { (payload) in print("Channel Closed") }
+channel.onClose = { (payload) in print("Channel Closed") }
 
 /// Called before the `.on(event:, callback:)` hook is called for all events. Allows you to
 /// hook in an manipulate or spy on the incoming payload before it is sent out to it's
 /// bound handler. You must return the payload, modified or unmodified
-channel.onMessage { (event, payload, ref) -> Payload in 
+channel.onMessage = { (event, payload, ref) -> Payload in 
     payload["modified"] = true
     return payload 
 }
