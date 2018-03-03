@@ -51,15 +51,15 @@ channel.join()
 There are also three hooks you can add to a Channel, `onClose`, `onError`, and `onMessage`.
 ```Swift
 /// Called when errors occur on the channel
-channel.onError = { (payload) in print("Error: ", payload) }
+channel.onError { (payload) in print("Error: ", payload) }
 
 /// Called when the channel is closed
-channel.onClose = { (payload) in print("Channel Closed") }
+channel.onClose { (payload) in print("Channel Closed") }
 
 /// Called before the `.on(event:, callback:)` hook is called for all events. Allows you to
 /// hook in an manipulate or spy on the incoming payload before it is sent out to it's
 /// bound handler. You must return the payload, modified or unmodified
-channel.onMessage = { (event, payload, ref) -> Payload in 
+channel.onMessage { (event, payload, ref) -> Payload in 
     payload["modified"] = true
     return payload 
 }
