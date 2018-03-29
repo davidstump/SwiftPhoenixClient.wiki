@@ -60,8 +60,9 @@ channel.onClose { (payload) in print("Channel Closed") }
 /// hook in an manipulate or spy on the incoming payload before it is sent out to it's
 /// bound handler. You must return the payload, modified or unmodified
 channel.onMessage { (event, payload, ref) -> Payload in 
-    payload["modified"] = true
-    return payload 
+    var modifiedPayload = payload
+    modifiedPayload["modified"] = true
+    return modifiedPayload
 }
 
 ```
