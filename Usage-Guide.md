@@ -26,6 +26,8 @@ When you're done, be sure to disconnect
 socket.disconnect()
 ```
 
+You can also call `.removeAllCallbacks()` which will remove reference to all callbacks held by the socket.
+
 
 ### Channels and Events
 
@@ -34,6 +36,11 @@ Once your socket is created, you can `join` channel topics which listen for spec
 ```Swift
 let socket = Socket(url: "ws://localhost:4000/socket/websocket")
 let channel = socket.channel("room:123", params: ["token": "Room Token"])
+channel.on("new_msg") { [unowned self] (message) in 
+    let payload = message.payload
+    print("Got payload: ", payload)
+}
+
 channel.on("new_msg") { payload in print("Got message", payload) }
 
 channel.push("new_msg", payload: ["body": "This is a message"])
