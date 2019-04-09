@@ -75,7 +75,7 @@ channel.on("new_user") { [weak self] (message) in
 }
 ```
 
-**NOTE**: It is recommended to include `weak self` in the closures capture list to prevent memory leaks. An alternative is you can use the automatic retain cycle handling provided by the client. See Automatic Retain Cycle Handling at the end.
+**NOTE**: It is recommended to include `weak self` in the closures capture list to prevent memory leaks. An alternative is you can use the automatic retain cycle handling provided by the client. See [Automatic Retain Cycle Handling](https://github.com/davidstump/SwiftPhoenixClient/wiki/Usage-Guide#automatic-retain-cycle-handling) at the end.
 
 There are also special events that you can listen to on a Channel.
 ```Swift
