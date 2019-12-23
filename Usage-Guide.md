@@ -15,6 +15,23 @@ You can pass optional parameters that will be sent to the server when connecting
 ```Swift
 let socket = Socket("ws://localhost:4000/socket/websocket", params: ["token": "abc123", "user": 15])
 ```
+### Using a Params Closure to dynamically change Params
+Sometimes, you need to change the params used by the Socket throughout the lifecycle of your application. For example, you've connected the Socket successfully but then the Socket's authentication credentials expire and the Socket disconnects. It will begin to attempt to reconnect, but it will be using the expired credentials.
+
+You can use a `ParamsClosure` in this situation.
+
+```Swift
+var authToken = "abc123"
+let socket = Socket("ws://localhost:4000/socket/websocket", paramsClosure: ["token": authToken])
+socket.connect() // ?token=abc123
+
+// authToken changes.
+authToken = "xyz987"
+
+// Socket reconnects for some reason (manually or network gets dropped)
+socket.disconnect()
+socket.connect() // ?token=xyz987
+```
 
 ### Socket Event Handlers
 
