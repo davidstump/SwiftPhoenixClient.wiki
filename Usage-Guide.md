@@ -85,7 +85,7 @@ channel.on("new_msg") { [weak self] (message) in
     print("\(username) sent the message: \(content)")
 }
 
-// Also listen for `new_msg` events
+// Also listen for `new_user` events
 channel.on("new_user") { [weak self] (message) in 
     let username = message.payload["username"] as? String
     print("\(username) has joined the room!")
