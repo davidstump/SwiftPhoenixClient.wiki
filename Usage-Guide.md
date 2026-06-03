@@ -22,7 +22,7 @@ You can use a `ParamsClosure` in this situation.
 
 ```Swift
 var authToken = "abc123"
-let socket = Socket("ws://localhost:4000/socket/websocket", paramsClosure: ["token": authToken])
+let socket = Socket("ws://localhost:4000/socket/websocket", paramsClosure: { ["token": authToken] })
 socket.connect() // ?token=abc123
 
 // authToken changes.
